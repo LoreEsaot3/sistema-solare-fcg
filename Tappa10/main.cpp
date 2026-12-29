@@ -1,0 +1,183 @@
+#include <SFML/Graphics.hpp> 
+#include <optional>
+#include <cmath> 
+#include <vector>
+#include <map>
+#include <string>
+
+class CorpoCeleste{
+
+ public: 
+
+    CorpoCeleste(float raggio, sf::Color colore, float dist , float vel){
+        forma.setRadius(raggio); 
+        forma.setFillColor(colore); 
+        forma.setOrigin({raggio,raggio}); 
+        angolo = 0.f; 
+        distanza = dist; 
+        velocita= vel; 
+        orbita.setRadius(dist);
+        orbita.setPointCount(200);
+        orbita.setOrigin({dist, dist});
+        orbita.setFillColor(sf::Color::Transparent);
+        orbita.setOutlineColor(sf::Color(80, 80, 80));
+        orbita.setOutlineThickness(1.f);
+    }
+
+    void aggiorna(const sf::Transform& padre,float dt){
+        padreTrasf= padre; 
+        angolo = angolo + velocita *dt;
+        trasf = padre; 
+        trasf.rotate(sf::radians(angolo));
+        trasf.translate({distanza, 0.f});
+    }
+
+    void setTexture(const sf::Texture& tex){
+      forma.setTexture(&tex);
+      forma.setFillColor(sf::Color::White); 
+    }
+    void disegna (sf::RenderWindow& window){
+        window.draw (forma,trasf); 
+    }
+    void disegnaOrbita(sf::RenderWindow& window){
+        window.draw(orbita,padreTrasf);
+    }
+    
+    const sf::Transform& trasformazione () const{
+        return trasf; 
+    }
+
+  private: 
+    sf::CircleShape forma; 
+    sf::Transform trasf; 
+    sf::CircleShape orbita;
+    sf::Transform padreTrasf;
+    float angolo; 
+    float distanza; 
+    float velocita; 
+};
+
+int main () {
+ 
+    //Ordine pianeti inseriti nel Vector = pianeti[Mercurio, Venere, Terra , Marte , Giove , Saturno , Urano, Nettuno]
+        sf::RenderWindow window(sf::VideoMode({1000, 800}), "Sistema Solare") ; 
+        window.setFramerateLimit(60); 
+
+        sf::Vector2f centro ({500.f,400.f});
+         
+        CorpoCeleste sole (30.f, sf::Color::Yellow, 0.f, 0.f); 
+        CorpoCeleste luna (2.f, sf::Color(180,180,180), 14.f, 3.f); 
+
+        std::vector<CorpoCeleste> pianeti; 
+
+        pianeti.push_back(CorpoCeleste(4.f,sf::Color(170,150,130),50.f, 1.92f)); //Mercurio 
+        pianeti.push_back(CorpoCeleste(7.f,sf::Color(230,200,120),72.f, 1.2f)); //Venere
+        pianeti.push_back(CorpoCeleste(8.f,sf::Color::Blue, 102.f, 0.942f)); //Terra 
+        pianeti.push_back(CorpoCeleste(5.f,sf::Color::Red, 132.f, 0.684f)); //Marte  
+        pianeti.push_back(CorpoCeleste(18.f,sf::Color(210,160,110), 175.f,0.276f)); //Giove
+        pianeti.push_back(CorpoCeleste(15.f, sf::Color(225,200,140),230.f,0.174f)); //Sauturno 
+        pianeti.push_back(CorpoCeleste(11.f, sf::Color(150,220,230),280.f, 0.102f)); //Urano
+        pianeti.push_back(CorpoCeleste(11.f, sf::Color(70,100,230),330.f,0.072f)); //Nettuno
+
+        std::map<std::string, sf::Texture> texture;
+
+        texture["sole"]=sf::Texture("../risorse/2k_sun.jpg");
+        texture["mercurio"]=sf::Texture("../risorse/2k_mercury.jpg");
+        texture["venere"]=sf::Texture("../risorse/2k_venus_surface.jpg");
+        texture["terra"]=sf::Texture("../risorse/2k_earth_daymap.jpg");
+        texture["luna"]=sf::Texture("../risorse/2k_moon.jpg");
+        texture["marte"]=sf::Texture("../risorse/2k_mars.jpg");
+        texture["giove"]=sf::Texture("../risorse/2k_jupiter.jpg");
+        texture["saturno"]=sf::Texture("../risorse/2k_saturn.jpg");
+        texture["urano"]=sf::Texture("../risorse/2k_uranus.jpg");
+        texture["nettuno"]=sf::Texture("../risorse/2k_neptune.jpg");
+
+        for (auto& coppia : texture) {
+         coppia.second.setSmooth(true);
+        }
+
+        sole.setTexture(texture["sole"]); 
+        luna.setTexture(texture["luna"]);
+        pianeti[0].setTexture(texture["mercurio"]);
+        pianeti[1].setTexture(texture["venere"]);
+        pianeti[2].setTexture(texture["terra"]);
+        pianeti[3].setTexture(texture["marte"]);
+        pianeti[4].setTexture(texture["giove"]);
+        pianeti[5].setTexture(texture["saturno"]);
+        pianeti[6].setTexture(texture["urano"]);
+        pianeti[7].setTexture(texture["nettuno"]);
+
+        sf::Clock orologio; 
+        bool mostraOrbite = true; 
+        bool pausa = false; 
+        float moltiplicatore = 1.f; 
+        sf::View vista = window.getDefaultView(); 
+
+            while(window.isOpen()){
+                float dt = orologio.restart().asSeconds();
+                while (const std:: optional event = window.pollEvent()){
+                    if (event->is <sf::Event::Closed>())
+                        window.close();  
+                if(const auto* tasto= event->getIf<sf::Event::KeyPressed>()){
+                    if(tasto->code == sf::Keyboard::Key::Space)
+                        pausa = !pausa; 
+                    if(tasto->code == sf::Keyboard::Key::Up) 
+                        moltiplicatore = moltiplicatore *2.f;
+                    if(tasto->code == sf::Keyboard::Key::Down)
+                        moltiplicatore = moltiplicatore /2.f;  
+                    if(tasto->code == sf::Keyboard::Key::O)
+                        mostraOrbite = !mostraOrbite;
+                }
+                if(const auto* rotella = event ->getIf<sf::Event::MouseWheelScrolled>()){
+                    if (rotella -> delta >0)
+                         vista.zoom(0.9f);
+                    else 
+                      vista.zoom(1.1f);  
+                }
+            }
+            float passo = 400.f* dt; 
+
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D))
+                vista.move({passo,0.f});
+
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W))
+                vista.move({0.f, -passo});
+
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
+                vista.move({-passo,0.f}); 
+
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S))
+                vista.move({0.f,passo}); 
+
+            dt = dt*moltiplicatore; 
+
+                if(pausa)
+                     dt= 0 ; 
+
+            sf::Transform base; 
+            base.translate(centro); 
+            sole.aggiorna(base, dt); 
+            for (CorpoCeleste& p : pianeti){
+                p.aggiorna(sole.trasformazione(), dt); 
+            }
+            luna.aggiorna(pianeti[2].trasformazione(),dt); 
+
+        window.clear(sf::Color::Black); 
+        window.setView(vista);  
+
+            if (mostraOrbite) {
+                for (CorpoCeleste& p : pianeti)
+                    p.disegnaOrbita(window);
+                luna.disegnaOrbita(window);
+            }
+
+            for (CorpoCeleste& p : pianeti){
+                p.disegna(window);
+            }
+            
+            sole.disegna(window); 
+            luna.disegna(window); 
+        window.display(); 
+  }
+
+}
