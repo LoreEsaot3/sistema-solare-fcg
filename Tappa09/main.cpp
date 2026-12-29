@@ -67,18 +67,18 @@ int main () {
         pianeti.push_back(CorpoCeleste(11.f, sf::Color(150,220,230),280.f, 0.102f)); //Urano
         pianeti.push_back(CorpoCeleste(11.f, sf::Color(70,100,230),330.f,0.072f)); //Nettuno
 
-        std:map<std::string, sf::Texture> texture;
+        std::map<std::string, sf::Texture> texture;
 
-        texture["sole"]=sf::Texture("../risorse/2k_sun.jpg");
-        texture["mercurio"]=sf::Texture("../risorse/2k_mercury.jpg");
-        texture["venere"]=sf::Texture("../risorse/2k_venus_surface.jpg");
-        texture["terra"]=sf::Texture("../risorse/2k_earth_daymap.jpg");
-        texture["luna"]=sf::Texture("../risorse/2k_moon.jpg");
-        texture["marte"]=sf::Texture("../risorse/2k_mars.jpg");
-        texture["giove"]=sf::Texture("../risorse/2k_jupiter.jpg");
-        texture["saturno"]=sf::Texture("../risorse/2k_saturn.jpg");
-        texture["urano"]=sf::Texture("../risorse/2k_uranus.jpg");
-        texture["nettuno"]=sf::Texture("../risorse/2k_neptune.jpg");
+        texture["sole"]=sf::Texture("/risorse/2k_sun.jpg");
+        texture["mercurio"]=sf::Texture("/risorse/2k_mercury.jpg");
+        texture["venere"]=sf::Texture("/risorse/2k_venus_surface.jpg");
+        texture["terra"]=sf::Texture("/risorse/2k_earth_daymap.jpg");
+        texture["luna"]=sf::Texture("/risorse/2k_moon.jpg");
+        texture["marte"]=sf::Texture("/risorse/2k_mars.jpg");
+        texture["giove"]=sf::Texture("/risorse/2k_jupiter.jpg");
+        texture["saturno"]=sf::Texture("/risorse/2k_saturn.jpg");
+        texture["urano"]=sf::Texture("/risorse/2k_uranus.jpg");
+        texture["nettuno"]=sf::Texture("/risorse/2k_neptune.jpg");
 
         for (auto& coppia : texture) {
          coppia.second.setSmooth(true);
