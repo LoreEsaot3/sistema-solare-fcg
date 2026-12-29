@@ -21,17 +21,4 @@ int main () {
          window.draw(sole); 
          window.display(); 
         }
-
 }
-
-
-
-
-
-
-
-
-
-
-
-

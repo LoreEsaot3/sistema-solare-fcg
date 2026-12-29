@@ -45,7 +45,7 @@ int main () {
         sf::Vector2f centro ({500.f,400.f});
          
         CorpoCeleste sole (30.f, sf::Color::Yellow, 0.f, 0.f); 
-        CorpoCeleste luna (2.f, sf::Color(180,180,180), 14.f, 3f); 
+        CorpoCeleste luna (2.f, sf::Color(180,180,180), 14.f, 3.f); 
 
         std::vector<CorpoCeleste> pianeti; 
         pianeti.push_back(CorpoCeleste(4.f,sf::Color(170,150,130),50.f, 1.92f)); //Mercurio 
@@ -59,7 +59,7 @@ int main () {
 
         sf::Clock orologio; 
             while(window.isOpen()){
-                float dt = orologio.restart().asSecond();
+                float dt = orologio.restart().asSeconds();
                 while (const std:: optional event = window.pollEvent()){
                     if (event->is <sf::Event::Closed>())
                         window.close();  
