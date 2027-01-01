@@ -4,6 +4,9 @@ project(SistemaSolare LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Necessario con CMake 4: alcune dipendenze di SFML 3.0.0 dichiarano versioni minime non piu supportate
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+
 include(FetchContent)
 set(SFML_BUILD_AUDIO OFF)
 set(SFML_BUILD_NETWORK OFF)

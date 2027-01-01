@@ -1,0 +1,63 @@
+# Sistema Solare
+
+Simulazione 2D interattiva del sistema solare (Sole, otto pianeti e Luna), scritta in C++17 con SFML 3.0.
+Distanze, dimensioni e velocità sono scelte per la leggibilità e non sono in scala.
+
+## Requisiti
+
+- CMake 3.22 o successivo
+- Compilatore C++17
+- Git e connessione di rete alla prima configurazione (SFML 3.0.0 viene scaricata automaticamente)
+- Solo su Linux, le dipendenze di SFML. Su Debian/Ubuntu:
+
+```
+sudo apt install libxrandr-dev libxcursor-dev libxi-dev libudev-dev libfreetype-dev \
+    libgl1-mesa-dev libegl1-mesa-dev
+```
+
+## Build di tutte le tappe
+
+Dalla cartella principale del progetto:
+
+```
+cmake -S . -B build
+cmake --build build
+```
+
+## Esecuzione
+
+Gli eseguibili vanno lanciati **da dentro la cartella `build`**, perché le risorse sono cercate in `../risorse/`.
+
+Linux e macOS:
+
+```
+cd build
+./Tappa14
+```
+
+Windows (con Visual Studio gli eseguibili sono in `build\Debug`, ma il comando va dato da `build`):
+
+```
+cd build
+.\Debug\Tappa14.exe
+```
+
+Per le altre tappe basta cambiare il numero (da `Tappa01` a `Tappa14`). Nessuna richiede argomenti.
+
+## Comandi
+
+| Comando | Azione | Disponibile da |
+|---|---|---|
+| Chiusura finestra | Esce dal programma | Tappa01 |
+| Spazio | Pausa / ripresa | Tappa06 |
+| Freccia su / giù | Raddoppia / dimezza la velocità (dalla Tappa14 tra 0,125x e 16x) | Tappa06 |
+| W, A, S, D | Sposta la vista | Tappa07 |
+| Rotella del mouse | Zoom | Tappa07 |
+| O | Mostra / nasconde le orbite | Tappa10 |
+| T | Mostra / nasconde le scie | Tappa11 |
+| Click sinistro su un corpo | Lo seleziona; un click nel vuoto deseleziona | Tappa12 |
+
+Dalla Tappa13 il corpo selezionato mostra un pannello con nome, raggio, distanza e velocità angolare.
+
+Su macOS la lettura continua della tastiera (W, A, S, D) può richiedere l'autorizzazione in
+Impostazioni di Sistema → Privacy e sicurezza → Monitoraggio input.
