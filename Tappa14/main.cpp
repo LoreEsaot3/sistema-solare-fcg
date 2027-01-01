@@ -50,8 +50,37 @@ class CorpoCeleste{
       forma.setTexture(&tex);
       forma.setFillColor(sf::Color::White); 
     }
+    // anelli: corona circolare fatta di triangoli; la texture va dal bordo interno a quello esterno
+    void setAnelli(const sf::Texture& tex){
+        textureAnelli = &tex;
+        const float interno = raggio() * 1.24f;
+        const float esterno = raggio() * 2.27f;
+        const float larghezza = static_cast<float>(tex.getSize().x);
+        const float meta = tex.getSize().y / 2.f;
+        const int segmenti = 128;
+
+        fascia.clear();
+        for(int i = 0 ; i <= segmenti ; i++){
+            const float a = 2.f * 3.14159265f * i / segmenti;
+            const sf::Vector2f direzione(std::cos(a), std::sin(a));
+            fascia.append(sf::Vertex{direzione * interno, sf::Color::White, {0.f, meta}});
+            fascia.append(sf::Vertex{direzione * esterno, sf::Color::White, {larghezza, meta}});
+        }
+        // l'anello di selezione deve circondare anche gli anelli
+        anello.setRadius(esterno + 4.f);
+        anello.setOrigin({esterno + 4.f, esterno + 4.f});
+    }
+    float ingombro() const{
+        return textureAnelli != nullptr ? raggio() * 2.27f : raggio();
+    }
     void disegna (sf::RenderWindow& window){
         window.draw (forma,trasf); 
+        if(textureAnelli != nullptr){
+            sf::RenderStates stati;
+            stati.transform = trasf;
+            stati.texture = textureAnelli;
+            window.draw(fascia, stati);
+        }
     }
     void disegnaOrbita(sf::RenderWindow& window){
         window.draw(orbita,padreTrasf);
@@ -97,6 +126,8 @@ class CorpoCeleste{
     sf::Transform padreTrasf;
     std::deque<sf::Vector2f> scia; 
     sf::CircleShape anello; 
+    sf::VertexArray fascia{sf::PrimitiveType::TriangleStrip};
+    const sf::Texture* textureAnelli = nullptr;
     std::string nome; 
     float angolo; 
     float distanza; 
@@ -137,6 +168,7 @@ int main () {
         texture["saturno"]=sf::Texture("../risorse/2k_saturn.jpg");
         texture["urano"]=sf::Texture("../risorse/2k_uranus.jpg");
         texture["nettuno"]=sf::Texture("../risorse/2k_neptune.jpg");
+        texture["anelli"]=sf::Texture("../risorse/2k_saturn_ring_alpha.png");
 
         for (auto& coppia : texture) {
          coppia.second.setSmooth(true);
@@ -152,6 +184,7 @@ int main () {
         pianeti[5].setTexture(texture["saturno"]);
         pianeti[6].setTexture(texture["urano"]);
         pianeti[7].setTexture(texture["nettuno"]);
+        pianeti[5].setAnelli(texture["anelli"]);
 
         sole.setNome("Sole"); 
         luna.setNome("Luna");
@@ -214,7 +247,7 @@ int main () {
                         float migliore = 1000000.f; 
                         for (CorpoCeleste * c : tutti){
                             float d = c-> distanzaDa(punto); 
-                             if ( d <= c -> raggio () + margine && d < migliore ){
+                             if ( d <= c -> ingombro () + margine && d < migliore ){
                                  migliore = d; 
                                  selezionato = c; 
                              }

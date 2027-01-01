@@ -1,7 +1,13 @@
 # Sistema Solare
 
+Progetto di Lorenzo Baschieri, matricola S6271420.
+
 Simulazione 2D interattiva del sistema solare (Sole, otto pianeti e Luna), scritta in C++17 con SFML 3.0.
 Distanze, dimensioni e velocità sono scelte per la leggibilità e non sono in scala.
+
+![Simulazione completa, tappa 14](immagini/tappa14.png)
+
+Le fasi di sviluppo sono descritte in [Relazione.md](Relazione.md).
 
 ## Requisiti
 
@@ -58,6 +64,7 @@ Per le altre tappe basta cambiare il numero (da `Tappa01` a `Tappa14`). Nessuna 
 | Click sinistro su un corpo | Lo seleziona; un click nel vuoto deseleziona | Tappa12 |
 
 Dalla Tappa13 il corpo selezionato mostra un pannello con nome, raggio, distanza e velocità angolare.
+Nella Tappa14 Saturno ha gli anelli, selezionabili con un click come il pianeta.
 
 Su macOS la lettura continua della tastiera (W, A, S, D) può richiedere l'autorizzazione in
 Impostazioni di Sistema → Privacy e sicurezza → Monitoraggio input.
