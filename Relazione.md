@@ -4,7 +4,7 @@
 
 ## Obiettivo
 
-Realizzare con SFML 3.0 una simulazione 2D interattiva del sistema solare: il Sole, gli otto pianeti e la Luna in moto su orbite circolari, con controllo del tempo, navigazione della vista e informazioni sui corpi selezionati. Non è una simulazione fisica: orbite, dimensioni e velocità sono scelte per la leggibilità.
+Realizzare con SFML 3.0 una simulazione 2D interattiva del sistema solare: il Sole, gli otto pianeti e la Luna in moto su orbite circolari, con controllo del tempo, navigazione della vista e informazioni sui corpi selezionati. Nelle ultime due tappe si aggiunge un secondo sistema, Kepler-47, con due stelle. Non è una simulazione fisica: orbite, dimensioni e velocità sono scelte per la leggibilità.
 
 ![Simulazione completa, tappa 14](immagini/tappa14.png)
 
@@ -26,6 +26,8 @@ Realizzare con SFML 3.0 una simulazione 2D interattiva del sistema solare: il So
 | 12 | Selezione dei corpi con il mouse e anello di evidenziazione |
 | 13 | Pannello informativo con il testo del corpo selezionato |
 | 14 | Rifiniture di robustezza (limiti di velocità, angoli, `dt`, spostamento della vista) e anelli di Saturno |
+| 15 | Secondo sistema con le due stelle di Kepler-47, scelto con il tasto B |
+| 16 | I tre pianeti di Kepler-47, con texture tinte |
 
 ## Le fasi nel dettaglio
 
@@ -71,6 +73,16 @@ La tappa 14 limita velocità, angoli e durata dei fotogrammi (vedi sotto) e aggi
 
 ![Saturno selezionato, con gli anelli e il pannello](immagini/tappa14_saturno.png)
 
+### Un sistema con due soli (tappe 15–16)
+
+Ho aggiunto Kepler-47, un sistema reale in cui tre pianeti orbitano attorno a una coppia di stelle, per affiancare al sistema solare qualcosa di diverso.
+
+Nella tappa 15 le due stelle girano attorno allo stesso punto vuoto, il centro di massa, con la stessa velocità e sempre ai lati opposti: la più grande su un cerchio stretto, la più piccola su uno più largo. Per farlo il costruttore di `CorpoCeleste` riceve un angolo iniziale, con valore predefinito zero: la seconda stella parte da π e le righe degli altri corpi non cambiano. Il tasto B inverte un `bool` che decide quale sistema disegnare e quali corpi sono cliccabili, e annulla la selezione. Tutti i corpi continuano a muoversi anche quando non sono visibili.
+
+La tappa 16 aggiunge i pianeti b, d e c in un secondo `std::vector`. Le velocità rispettano i rapporti tra i periodi (circa 49, 187 e 303 giorni); raggi e distanze sono adattati per la leggibilità. La gravità non viene calcolata e le orbite sono circolari. Di questi pianeti non si conosce l'aspetto: riusano le texture di Nettuno, Giove e Urano, tinte con il nuovo metodo `setColore`, che va chiamato dopo `setTexture`.
+
+![Kepler-47, tappa 16](immagini/tappa16_kepler.png)
+
 ## Problemi riscontrati e soluzioni
 
 - **Crescita illimitata degli angoli.** Con esecuzioni lunghe un `float` perde precisione; dalla tappa 14 l'angolo è ridotto modulo 2π con `std::fmod`.
@@ -86,8 +98,10 @@ La tappa 14 limita velocità, angoli e durata dei fotogrammi (vedi sotto) e aggi
 
 ## Codice e risorse esterne
 
+- **Dati su Kepler-47:** https://arxiv.org/abs/1904.07255 e https://arxiv.org/abs/1208.5489
 - **SFML 3.0.0:** https://github.com/SFML/SFML
 - **Texture dei corpi celesti e degli anelli:** Solar System Scope, https://www.solarsystemscope.com/textures/, licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Font DejaVu Sans:** https://dejavu-fonts.github.io
 - **Claude Code (Anthropic):** usato nella fase finale per verificare la compilazione delle tappe. Ha corretto i percorsi delle texture nella tappa 09, un nome di funzione nelle tappe 13 e 14 e un carattere spurio nella tappa 14; in `CMakeLists.txt` ha aggiunto il target della tappa 14 e l'impostazione per CMake 4. Nella tappa 14 ha scritto il codice degli anelli di Saturno (`setAnelli`, `ingombro`, il disegno degli anelli e il relativo caricamento della texture). Ha preparato gli screenshot e ha redatto il README e questa relazione.
-- **Chat AI (Claude):** usata durante lo sviluppo per capire il codice da scrivere e individuare i miei errori; il codice delle tappe è stato scritto dallo studente, salvo le correzioni e il codice elencati sopra.
+- **Chat AI (Claude):** usata durante lo sviluppo per capire il codice da scrivere e individuare i miei errori; il codice delle tappe è stato scritto dallo studente, salvo le correzioni e il codice elencati sopra e quanto segue.
+- **Tappe 15 e 16:** Claude Code ha proposto il sistema Kepler-47, ne ha cercato i dati e mi ha guidato passo per passo con spiegazioni ed esempi di codice. Ha scritto direttamente: la separazione del disegno dei due sistemi, l'annullamento della selezione con il tasto B e i corpi cliccabili (tappa 15); il disegno e i corpi cliccabili dei pianeti di Kepler, il metodo `setColore`, le loro texture e tinte (tappa 16). Ha anche aggiornato README, relazione e screenshot.
